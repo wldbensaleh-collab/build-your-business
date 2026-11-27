@@ -7,7 +7,7 @@ const allPosts = await getCollection('blog', ({ data }) => {
     return data.draft !== true;
 });
 
-// The 4 foundational guides arranged in strict sequential order
+// The 5 foundational guides arranged in strict sequential order
 const foundationSteps = [
     {
         step: '01',
@@ -36,6 +36,13 @@ const foundationSteps = [
         slug: 'how-to-write-a-business-plan',
         stepHeading: 'Write a Practical Operating Plan',
         summary: 'Turn your validated concept into a working roadmap. Define your value proposition, customer acquisition strategy, unit economics, and operational workflows.'
+    },
+    {
+        step: '05',
+        phase: 'MODELING',
+        slug: '10-business-models-for-beginners',
+        stepHeading: 'Choose the Right Business Model',
+        summary: 'Compare ten foundational business models from direct services to software and digital products. Match your capital, time runway, and skills using the Founder Leverage Matrix.'
     }
 ];
 
@@ -75,7 +82,7 @@ const pageSchema = getGuidesPageSchema();
                     <span class="eyebrow">CORE ROADMAP</span>
                     <h2 class="section-title">The Foundation Path: Idea to Execution</h2>
                     <p class="section-desc">
-                        Follow these four core guides in sequential order to eliminate guesswork and build on solid ground.
+                        Follow these five core guides in sequential order to eliminate guesswork and build on solid ground.
                     </p>
                 </div>
 

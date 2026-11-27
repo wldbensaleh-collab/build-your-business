@@ -14,8 +14,8 @@ const businessFrameworks = [
         title: "Business Model Thinking",
         pill: "Fundamentals",
         summary: "Understand the core engine of commerce: who the customer is, what value you deliver, how revenue is collected, and what it costs to deliver that value reliably.",
-        link: "/blog/how-to-find-a-business-idea/",
-        linkText: "Explore Ideation Models"
+        link: "/blog/10-business-models-for-beginners/",
+        linkText: "Explore Business Models"
     },
     {
         title: "Lean Starting Framework",
@@ -95,6 +95,12 @@ const startingSteps = [
         label: "Start Lean",
         desc: "Launch with low overhead, acquire early clients, and reach cash flow.",
         url: "/blog/how-to-start-a-business-with-no-money/"
+    },
+    {
+        num: "05",
+        label: "Choose a Model",
+        desc: "Compare ten business models against your capital, runway, and skills.",
+        url: "/blog/10-business-models-for-beginners/"
     }
 ];
 
@@ -185,7 +191,7 @@ const pageSchema = getResourcesPageSchema();
                     <span class="eyebrow">RECOMMENDED SEQUENCE</span>
                     <h2 class="section-title">Start Here: Your Learning Progression</h2>
                     <p class="section-desc">
-                        If you are new to entrepreneurship, work through these four core guides in sequential order to minimize risk and avoid wasted capital.
+                        If you are new to entrepreneurship, work through these five core guides in sequential order to minimize risk and avoid wasted capital.
                     </p>
                 </div>
 
@@ -509,20 +515,6 @@ const pageSchema = getResourcesPageSchema();
         margin: 0 auto;
     }
 
-    @media (min-width: 640px) {
-        .start-grid {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
-        }
-    }
-
-    @media (min-width: 1024px) {
-        .start-grid {
-            grid-template-columns: repeat(4, 1fr);
-            gap: 24px;
-        }
-    }
-
     .start-card {
         padding: 32px 24px;
         background: var(--color-surface);
@@ -558,6 +550,34 @@ const pageSchema = getResourcesPageSchema();
         margin-top: 0;
         margin-bottom: 14px;
         line-height: 1.3;
+    }
+
+    @media (min-width: 640px) and (max-width: 1023px) {
+        .start-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .start-card {
+            width: calc(50% - 12px);
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .start-grid {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .start-card {
+            padding: 28px 20px;
+        }
+
+        .start-card h3 {
+            font-size: 1.15rem;
+        }
     }
 
     .start-card p {
