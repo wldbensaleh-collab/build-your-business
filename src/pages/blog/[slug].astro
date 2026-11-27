@@ -49,9 +49,16 @@ const foundationSteps = [
     {
         slug: 'how-to-write-a-business-plan',
         stepNumber: '04',
+        nextSlug: '10-business-models-for-beginners',
+        nextStepNumber: '05',
+        nextReason: 'Compare ten foundational business models to choose the economic engine that best fits your available capital, time runway, and skills.',
+    },
+    {
+        slug: '10-business-models-for-beginners',
+        stepNumber: '05',
         isComplete: true,
         completionTitle: "You've Completed the Foundation Path",
-        completionReason: "You’ve covered all four core milestones: starting lean, finding an idea, validating demand, and operational planning. Review our complete roadmap and practical toolkits.",
+        completionReason: "You’ve covered all five core milestones: starting lean, finding an idea, validating demand, operational planning, and choosing the right business model. Review our complete roadmap and practical toolkits.",
         completionCta: 'Explore All Guides',
         completionUrl: '/guides/',
         secondaryUrl: '/blog/how-to-start-a-business-with-no-money/',
@@ -70,7 +77,7 @@ if (currentStep) {
     if (currentStep.isComplete) {
         nextNavigation = {
             badge: 'FOUNDATION COMPLETE',
-            stepMeta: `STEP ${currentStep.stepNumber} OF 04`,
+            stepMeta: `STEP ${currentStep.stepNumber} OF 05`,
             title: currentStep.completionTitle,
             description: currentStep.completionReason,
             ctaText: currentStep.completionCta,
@@ -83,7 +90,7 @@ if (currentStep) {
         const nextPost = allBlogPosts.find(p => p.id === currentStep.nextSlug);
         nextNavigation = {
             badge: 'CONTINUE YOUR JOURNEY',
-            stepMeta: `NEXT STEP · ${currentStep.nextStepNumber} OF 04`,
+            stepMeta: `NEXT STEP · ${currentStep.nextStepNumber} OF 05`,
             title: nextPost ? nextPost.data.title : 'Continue Learning',
             description: currentStep.nextReason,
             ctaText: 'Read Next',
