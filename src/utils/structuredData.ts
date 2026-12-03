@@ -99,12 +99,8 @@ export function getHomepageSchema() {
         "description": "Practical guidance to help you start lean and grow a real business. Explore structured guides, core business frameworks, and step-by-step execution playbooks.",
         "isPartOf": { "@id": WEBSITE_ID },
         "about": { "@id": ORGANIZATION_ID },
-        "inLanguage": "en-US",
-        "breadcrumb": { "@id": `${SITE_URL}/#breadcrumb` }
-      },
-      getBreadcrumbList('/', [
-        { name: 'Home', url: '/' }
-      ])
+        "inLanguage": "en-US"
+      }
     ]
   };
 }
@@ -123,7 +119,7 @@ export function getBlogIndexSchema(posts: Array<{ id: string; data: { title: str
         "@id": `${SITE_URL}/blog/#webpage`,
         "url": `${SITE_URL}/blog/`,
         "name": "Business Guides & Articles | Build Your Business",
-        "description": "Explore practical business guides and articles on starting lean, generating ideas, validating customer demand, and writing a simple business plan.",
+        "description": "Explore practical business guides on starting lean, finding ideas, customer discovery, demand validation, business plans, and beginner business models.",
         "isPartOf": { "@id": WEBSITE_ID },
         "inLanguage": "en-US",
         "breadcrumb": { "@id": `${SITE_URL}/blog/#breadcrumb` },

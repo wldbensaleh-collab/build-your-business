@@ -59,17 +59,49 @@ const foundationSteps = [
         isComplete: true,
         completionTitle: "You've Completed the Foundation Path",
         completionReason: "You’ve covered all five core milestones: starting lean, finding an idea, validating demand, operational planning, and choosing the right business model. Review our complete roadmap and practical toolkits.",
-        completionCta: 'Explore All Guides',
-        completionUrl: '/guides/',
-        secondaryUrl: '/blog/how-to-start-a-business-with-no-money/',
-        secondaryText: 'Restart Foundation Path'
+        completionCta: 'Next: Customer Discovery Guide',
+        completionUrl: '/blog/customer-discovery/',
+        secondaryUrl: '/guides/',
+        secondaryText: 'View Full Roadmap'
+    }
+];
+
+const validationSteps = [
+    {
+        slug: 'customer-discovery',
+        stepNumber: '06',
+        nextSlug: 'how-to-validate-a-business-idea',
+        nextStepNumber: '03',
+        nextReason: 'Once 10–15 discovery interviews confirm a repeating bottleneck, test whether buyers will commit time or money and verify your unit economics.',
     }
 ];
 
 const currentStep = foundationSteps.find(step => step.slug === entry.id);
+const currentValidationStep = validationSteps.find(step => step.slug === entry.id);
 const allBlogPosts = await getCollection('blog', (entry) => {
     return !import.meta.env.PROD || !entry.data.draft;
 });
+
+const buildNextStepNavigation = (
+    nextSlug: string,
+    badge: string,
+    stepMeta: string,
+    description: string,
+    ctaText: string
+) => {
+    const nextPost = allBlogPosts.find(p => p.id === nextSlug);
+    return {
+        badge,
+        stepMeta,
+        title: nextPost ? nextPost.data.title : 'Continue Learning',
+        description,
+        ctaText,
+        targetUrl: `/blog/${nextSlug}/`,
+        secondaryUrl: '/guides/',
+        secondaryText: 'View Full Roadmap',
+        isComplete: false,
+    };
+};
 
 let nextNavigation = null;
 
@@ -86,20 +118,23 @@ if (currentStep) {
             secondaryText: currentStep.secondaryText,
             isComplete: true,
         };
-    } else {
-        const nextPost = allBlogPosts.find(p => p.id === currentStep.nextSlug);
-        nextNavigation = {
-            badge: 'CONTINUE YOUR JOURNEY',
-            stepMeta: `NEXT STEP · ${currentStep.nextStepNumber} OF 05`,
-            title: nextPost ? nextPost.data.title : 'Continue Learning',
-            description: currentStep.nextReason,
-            ctaText: 'Read Next',
-            targetUrl: `/blog/${currentStep.nextSlug}/`,
-            secondaryUrl: '/guides/',
-            secondaryText: 'View Full Roadmap',
-            isComplete: false,
-        };
+    } else if (currentStep.nextSlug && currentStep.nextReason) {
+        nextNavigation = buildNextStepNavigation(
+            currentStep.nextSlug,
+            'CONTINUE YOUR JOURNEY',
+            `NEXT STEP · ${currentStep.nextStepNumber} OF 05`,
+            currentStep.nextReason,
+            'Read Next'
+        );
     }
+} else if (currentValidationStep) {
+    nextNavigation = buildNextStepNavigation(
+        currentValidationStep.nextSlug,
+        'VALIDATION PATH',
+        `STEP ${currentValidationStep.stepNumber} · NEXT: DEMAND VALIDATION`,
+        currentValidationStep.nextReason,
+        'Read Validation Guide'
+    );
 }
 const rawTitle = entry.data.seoTitle || entry.data.title;
 const pageTitle = `${rawTitle} | Build Your Business`;

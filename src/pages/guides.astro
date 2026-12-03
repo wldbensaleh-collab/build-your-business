@@ -46,13 +46,39 @@ const foundationSteps = [
     }
 ];
 
-const stepsWithPosts = foundationSteps.map(item => {
-    const post = allPosts.find(p => p.id === item.slug);
-    return {
+const validationSteps = [
+    {
+        step: '06',
+        phase: 'DISCOVERY',
+        slug: 'customer-discovery',
+        stepHeading: 'Understand What Buyers Actually Need',
+        summary: 'Run 15-minute past-behavior interviews with a narrow customer segment to uncover real bottlenecks, active workarounds, and buying signals before building.'
+    }
+];
+
+const attachPosts = (steps: typeof foundationSteps) =>
+    steps.map(item => ({
         ...item,
-        post
-    };
-});
+        post: allPosts.find(p => p.id === item.slug)
+    }));
+
+const stepsWithPosts = attachPosts(foundationSteps);
+const validationStepsWithPosts = attachPosts(validationSteps);
+
+const pathSections = [
+    {
+        eyebrow: 'CORE ROADMAP',
+        title: 'The Foundation Path: Idea to Execution',
+        description: 'Follow these five core guides in sequential order to eliminate guesswork and build on solid ground.',
+        steps: stepsWithPosts
+    },
+    {
+        eyebrow: 'NEXT PHASE',
+        title: 'Validation & Revenue Bridge',
+        description: 'Move from foundational planning into real-world customer evidence and early revenue.',
+        steps: validationStepsWithPosts
+    }
+];
 
 const pageSchema = getGuidesPageSchema();
 ---
@@ -75,62 +101,64 @@ const pageSchema = getGuidesPageSchema();
             </div>
         </header>
 
-        <!-- 2. PRIMARY LEARNING PATH -->
-        <section class="guides-section">
-            <div class="container">
-                <div class="section-header text-center reveal">
-                    <span class="eyebrow">CORE ROADMAP</span>
-                    <h2 class="section-title">The Foundation Path: Idea to Execution</h2>
-                    <p class="section-desc">
-                        Follow these five core guides in sequential order to eliminate guesswork and build on solid ground.
-                    </p>
-                </div>
+        <!-- 2. PRIMARY LEARNING PATH & VALIDATION BRIDGE -->
+        {pathSections.map((section) => (
+            <section class="guides-section">
+                <div class="container">
+                    <div class="section-header text-center reveal">
+                        <span class="eyebrow">{section.eyebrow}</span>
+                        <h2 class="section-title">{section.title}</h2>
+                        <p class="section-desc">
+                            {section.description}
+                        </p>
+                    </div>
 
-                <div class="path-timeline">
-                    {stepsWithPosts.map((item, index) => (
-                        <article class="card path-card reveal" style={`transition-delay: ${index * 100}ms`}>
-                            <div class="path-card-aside">
-                                <span class="step-badge">{item.step}</span>
-                                <span class="phase-tag">{item.phase}</span>
-                            </div>
-
-                            <div class="path-card-main">
-                                <div class="card-meta">
-                                    <span class="category-badge">{item.post?.data.category || 'Business'}</span>
-                                    {item.post && (
-                                        <time datetime={item.post.data.pubDate.toISOString()}>
-                                            {item.post.data.pubDate.toLocaleDateString('en-US', {
-                                                month: 'short',
-                                                day: 'numeric',
-                                                year: 'numeric'
-                                            })}
-                                        </time>
-                                    )}
+                    <div class="path-timeline">
+                        {section.steps.map((item, index) => (
+                            <article class="card path-card reveal" style={`transition-delay: ${index * 100}ms`}>
+                                <div class="path-card-aside">
+                                    <span class="step-badge">{item.step}</span>
+                                    <span class="phase-tag">{item.phase}</span>
                                 </div>
 
-                                <h3>
-                                    <a href={`/blog/${item.slug}/`}>
-                                        {item.post ? item.post.data.title : item.stepHeading}
-                                    </a>
-                                </h3>
+                                <div class="path-card-main">
+                                    <div class="card-meta">
+                                        <span class="category-badge">{item.post?.data.category || 'Business'}</span>
+                                        {item.post && (
+                                            <time datetime={item.post.data.pubDate.toISOString()}>
+                                                {item.post.data.pubDate.toLocaleDateString('en-US', {
+                                                    month: 'short',
+                                                    day: 'numeric',
+                                                    year: 'numeric'
+                                                })}
+                                            </time>
+                                        )}
+                                    </div>
 
-                                <p class="step-summary">{item.summary}</p>
+                                    <h3>
+                                        <a href={`/blog/${item.slug}/`}>
+                                            {item.post ? item.post.data.title : item.stepHeading}
+                                        </a>
+                                    </h3>
 
-                                <div class="card-action">
-                                    <a href={`/blog/${item.slug}/`} class="read-link" aria-label={`Read guide: ${item.post?.data.title || item.stepHeading}`}>
-                                        Read Guide
-                                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                            <line x1="5" y1="12" x2="19" y2="12"></line>
-                                            <polyline points="12 5 19 12 12 19"></polyline>
-                                        </svg>
-                                    </a>
+                                    <p class="step-summary">{item.summary}</p>
+
+                                    <div class="card-action">
+                                        <a href={`/blog/${item.slug}/`} class="read-link" aria-label={`Read guide: ${item.post?.data.title || item.stepHeading}`}>
+                                            Read Guide
+                                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                                <polyline points="12 5 19 12 12 19"></polyline>
+                                            </svg>
+                                        </a>
+                                    </div>
                                 </div>
-                            </div>
-                        </article>
-                    ))}
+                            </article>
+                        ))}
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        ))}
 
         <!-- 3. WHY SEQUENCE MATTERS -->
         <section class="guides-section bg-alt">
@@ -296,6 +324,10 @@ const pageSchema = getGuidesPageSchema();
     .guides-section {
         padding: var(--space-12) 0;
         position: relative;
+    }
+
+    .guides-section + .guides-section:not(.bg-alt) {
+        border-top: 1px solid var(--color-border);
     }
 
     .bg-alt {

@@ -30,6 +30,13 @@ const businessFrameworks = [
         summary: "A practical, executable operating plan that defines target customers, value propositions, unit economics, daily operations, and milestone targets without dense jargon.",
         link: "/blog/how-to-write-a-business-plan/",
         linkText: "Read Business Plan Guide"
+    },
+    {
+        title: "Customer Discovery Framework",
+        pill: "Discovery",
+        summary: "A structured interview process focused on past buyer behavior rather than opinions. Uncover costly workflows, active workarounds, and verifiable buying signals before building.",
+        link: "/blog/customer-discovery/",
+        linkText: "Read Discovery Guide"
     }
 ];
 
@@ -361,6 +368,13 @@ const pageSchema = getResourcesPageSchema();
     @media (min-width: 768px) {
         .frameworks-grid {
             grid-template-columns: repeat(2, 1fr);
+        }
+
+        .frameworks-grid > .framework-card:last-child:nth-child(odd) {
+            grid-column: 1 / -1;
+            max-width: calc(50% - var(--space-3));
+            margin: 0 auto;
+            width: 100%;
         }
     }
 
