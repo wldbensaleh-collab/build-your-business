@@ -96,12 +96,12 @@ const serializedSchema = typeof schema === 'object' ? JSON.stringify(schema) : s
             ml('account', '2756558');
         </script>
         <!-- End MailerLite Universal -->
+        <!-- Cloudflare Web Analytics --><script is:inline defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2df29f978fe640fab75115202d3ec46f"}'></script><!-- End Cloudflare Web Analytics -->
     </head>
 
     <body>
         <Header />
         <slot />
         <Footer />
-        <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "10547e9134fa41299081a51e1dec99ec"}'></script><!-- End Cloudflare Web Analytics -->
     </body>
 </html>
